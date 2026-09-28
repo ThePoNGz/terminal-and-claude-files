@@ -27,5 +27,5 @@ Open `/hooks` once or restart so the prompt hook loads.
   message, so they stay recent instead of drifting to the top of a long session.
   A second block is appended only when the prompt contains a `?`.
 
-`settings.local.json` is deliberately untracked: it holds machine-specific
-permission paths.
+
+This shit written by claude too lmao Im lazy
