@@ -1,0 +1,4 @@
+- Code documentation: Try to write docstrings for large and complex functions. Always use type hints in python, type annotations in typescript, and other similar language-specific tools.
+- Commit messages: one plain line saying what was done, in normal words a stranger would understand ("Change the Marketplace publisher name to ThePong"), not project jargon ("chore: publisher ID is ThePong"). Add a short body only when the why is not obvious. No conventional-commit prefixes, no trailers.
+- Keep comments in code minimal. Only refer to the functionality or logic of the code.
+- I mainly use Zed as my code editor.
