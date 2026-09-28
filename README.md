@@ -4,20 +4,6 @@ The repo is the Claude Code config directory (`~/.claude`), so there is nothing 
 copy or symlink. A whitelist `.gitignore` keeps transcripts, auto-memory and
 credentials out of the repo.
 
-## To set up on a new windows machine
-
-Close Claude Code, then:
-
-```powershell
-cd $env:USERPROFILE\.claude
-git init -b main
-git remote add origin https://github.com/ThePoNGz/claude-code-files
-git fetch
-git checkout -f main
-```
-
-Open `/hooks` once or restart so the prompt hook loads.
-
 ## What is in here
 
 - `CLAUDE.md` — global instructions, read once at session start.
