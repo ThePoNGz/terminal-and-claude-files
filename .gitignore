@@ -5,3 +5,5 @@
 !/CLAUDE.md
 !/settings.json
 !/hooks/
+!/mods/
+/mods/*/.claude-plugin/types/

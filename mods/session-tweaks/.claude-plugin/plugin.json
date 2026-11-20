@@ -1,0 +1,6 @@
+{
+  "name": "session-tweaks",
+  "version": "0.1.0",
+  "description": "Shows model, effort, context, usage bars and the current folder under the prompt, and sets the session color to orange",
+  "types": "./types/index.d.ts"
+}
