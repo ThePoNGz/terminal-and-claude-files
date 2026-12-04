@@ -30,7 +30,7 @@
   --code-variable: #d9d9c2;
   --code-punctuation: #a8a894;
   --code-comment: #8c8c7d;
-  --code-added: #9db86e; /* added lines in a diff */
+  --code-added: #3fb950; /* added lines in a diff */
   --code-removed: #e5534b; /* removed lines in a diff */
   --terminal-text: #d9d9c0;
   --terminal-error: #ff9a4d;
