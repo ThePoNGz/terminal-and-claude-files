@@ -6,4 +6,5 @@
 !/settings.json
 !/hooks/
 !/mods/
+!/alacritty/
 /mods/*/.claude-plugin/types/
