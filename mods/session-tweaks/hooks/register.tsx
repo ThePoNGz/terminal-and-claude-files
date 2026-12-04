@@ -2,8 +2,12 @@ import { atom, read, update } from 'claude-code'
 import type { EngineInterface, Register, SessionRateLimit } from 'claude-code'
 
 import type { PromptInfo } from '../types'
+import { THEME, diffRows } from './highlight'
+import type { Hunk } from './highlight'
 
-const COLOR = 'orange'
+const PROMPT_COLOR = '#FF6C00'
+const MAX_PROMPT_LENGTH = 10_000
+const MAX_DIFF_ROWS = 400
 const BAR_CELLS = 10
 const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
 
@@ -118,18 +122,11 @@ async function refresh($: EngineInterface, patch: Partial<PromptInfo> = {}): Pro
   }))
 }
 
-function setColor($: EngineInterface, color: string): void {
-  $.clock.after(0, () => {
-    $.command.run({ command: 'color', args: color }).catch(() => undefined)
-  })
-}
-
 export const register: Register = on => {
   on('session.start', async ($, e, next) => {
     const result = await next(e)
     const effort = await settingsEffort($).catch(() => '')
     await refresh($, effort ? { effort } : {}).catch(() => undefined)
-    if (e.isInteractive) setColor($, COLOR)
     return result
   })
 
@@ -202,6 +199,79 @@ export const register: Register = on => {
             {value.cwd}
           </Text>
         ) : null}
+      </Box>
+    )
+  })
+
+  on('ui.render', { component: 'UserMessage', surface: 'terminal' }, async ($, e, next) => {
+    const { origin, task, from, text } = e.props
+    const isOwnPrompt = ['composer', 'bridge', 'unclassified'].includes(origin.kind) && !task && !from
+    const columns = e.viewport?.columns
+    if (!isOwnPrompt || !columns || text.length > MAX_PROMPT_LENGTH) return next(e)
+    const { Box, Text } = $.ui.resolve(e)
+    const line = () => (
+      <Box height={1} overflow="hidden">
+        <Text color={PROMPT_COLOR}>{'─'.repeat(columns)}</Text>
+      </Box>
+    )
+    return (
+      <Box flexDirection="column" marginTop={1}>
+        {line()}
+        <Box>
+          <Box width={2} flexShrink={0}>
+            <Text color={PROMPT_COLOR}>❯</Text>
+          </Box>
+          <Text color={PROMPT_COLOR}>{text}</Text>
+        </Box>
+        {line()}
+      </Box>
+    )
+  })
+
+  on('ui.render', { component: 'ToolResult', surface: 'terminal' }, async ($, e, next) => {
+    const { tool, output, isErrored } = e.props
+    if (isErrored || (tool !== 'Edit' && tool !== 'Write')) return next(e)
+    const { filePath, structuredPatch } = (output ?? {}) as { filePath?: string; structuredPatch?: Hunk[] }
+    if (!filePath || !structuredPatch?.length) return next(e)
+    const rows = diffRows(structuredPatch, filePath)
+    if (rows.length > MAX_DIFF_ROWS) return next(e)
+
+    const { Box, Text } = $.ui.resolve(e)
+    const count = (kind: string) => rows.filter(row => row?.kind === kind).length
+    const lineCount = (kind: string) => `${count(kind)} ${count(kind) === 1 ? 'line' : 'lines'}`
+    const summary = [count('+') && `added ${lineCount('+')}`, count('-') && `removed ${lineCount('-')}`]
+      .filter(Boolean)
+      .join(', ')
+    const digits = Math.max(...rows.map(row => String(row?.number ?? '').length))
+    return (
+      <Box flexDirection="column" paddingLeft={5}>
+        <Box marginLeft={-3}>
+          <Text color={THEME.muted}>{`⎿  ${summary.charAt(0).toUpperCase()}${summary.slice(1)}`}</Text>
+        </Box>
+        {rows.map(row => {
+          if (!row) return <Text color={THEME.gutter}>{'...'}</Text>
+          const { number, kind, spans } = row
+          const accent = kind === '+' ? THEME.added : kind === '-' ? THEME.removed : THEME.gutter
+          const background = kind === '+' ? THEME.addedLine : kind === '-' ? THEME.removedLine : undefined
+          return (
+            <Box width="100%" {...(background ? { backgroundColor: background } : {})}>
+              <Box width={digits + 4} flexShrink={0}>
+                <Text color={accent}>{` ${String(number).padStart(digits)} ${kind} `}</Text>
+              </Box>
+              <Text>
+                {spans.map(span => (
+                  <Text
+                    color={span.color}
+                    italic={span.italic ?? false}
+                    {...(span.background ? { backgroundColor: span.background } : {})}
+                  >
+                    {span.text}
+                  </Text>
+                ))}
+              </Text>
+            </Box>
+          )
+        })}
       </Box>
     )
   })
