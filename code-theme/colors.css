@@ -1,0 +1,41 @@
+:root {
+  /* Base */
+  --ink: #10100e; /* page background */
+  --cream: #ffffe3; /* main text */
+  --muted-text: #a8a894; /* secondary text */
+  --dim: #8c8c7d; /* captions, placeholders, line numbers */
+
+  /* Surfaces & lines */
+  --surface: #171714; /* inputs, code blocks */
+  --surface-2: #1c1c19; /* hover, user message bubble */
+  --line: #30302b; /* borders */
+  --line-subtle: #24241f; /* table rows, chart grid */
+  --line-dashed: #5a5a50; /* dropzone, danger zone */
+  --editor: #0c0c0b; /* code and LaTeX editor background */
+  --terminal: #090908; /* terminal background */
+  --paper-ink: #1d1d18; /* LaTeX preview paper text */
+  --paper-error: #b93d06; /* LaTeX preview error marks */
+
+  /* Accent — the one orange */
+  --brand: #ff6c00;
+  --brand-tint: rgb(255 108 0 / 0.14);
+  --brand-line: rgb(255 108 0 / 0.45);
+
+  /* Code syntax */
+  --code-keyword: #ff6c00;
+  --code-function: #f2f2c4;
+  --code-type: #ede3b5;
+  --code-string: #cfd59a;
+  --code-number: #e6c88a;
+  --code-variable: #d9d9c2;
+  --code-punctuation: #a8a894;
+  --code-comment: #8c8c7d;
+  --code-added: #9db86e; /* added lines in a diff */
+  --code-removed: #e5534b; /* removed lines in a diff */
+  --terminal-text: #d9d9c0;
+  --terminal-error: #ff9a4d;
+
+  /* Fonts */
+  --font-fira-code: "Fira Code";
+  --font-mono: var(--font-fira-code), ui-monospace, monospace;
+}
