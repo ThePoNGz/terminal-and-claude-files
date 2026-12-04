@@ -7,8 +7,8 @@ text = "#10100E"
 cursor = "#FF6C00"
 
 [colors.selection]
-text = "#FFFFE3"
-background = "#30302B"
+text = "#10100E"
+background = "#FF6C00"
 
 [colors.normal]
 black = "#30302B"
@@ -25,7 +25,24 @@ black = "#6B6B5E"
 red = "#FF7A70"
 green = "#B8D48A"
 yellow = "#FFA552"
-blue = "#9DC0DE"
+blue = "#FF6C00"
 magenta = "#D9AECB"
 cyan = "#9ED6C6"
 white = "#FFFFE3"
+
+# Claude Code diff backgrounds: added, added word, removed, removed word
+[[colors.indexed_colors]]
+index = 22
+color = "#132415"
+
+[[colors.indexed_colors]]
+index = 28
+color = "#1C4321"
+
+[[colors.indexed_colors]]
+index = 52
+color = "#2A1714"
+
+[[colors.indexed_colors]]
+index = 88
+color = "#51231F"
