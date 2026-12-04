@@ -2,11 +2,7 @@
 !/.gitignore
 !/.gitattributes
 !/README.md
-!/CLAUDE.md
-!/settings.json
-!/hooks/
-!/mods/
-!/themes/
-!/alacritty/
+!/claude/
+!/terminal/
 !/code-theme/
-/mods/*/.claude-plugin/types/
+/claude/mods/*/.claude-plugin/types/
